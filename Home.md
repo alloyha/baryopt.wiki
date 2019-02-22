@@ -13,7 +13,7 @@ Finally, consider a noisy objective function and hence, it might be necessary to
 
 # How to use
 
-This tutorial is for Linux users. The first step is to clone the repository on desired machine. For such, navigate to a folder one want to clone it and, on terminal, type:
+This tutorial is for Linux users. The first step is to clone the repository on desired machine. For such, navigate to a folder one wants to clone it and, on terminal, type:
 
 ```
 git clone git@github.com:brunolnetto/baryopt.git
