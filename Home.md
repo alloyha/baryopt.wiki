@@ -1,6 +1,6 @@
 Welcome to the Barycenter method wiki!
 
-# Overview
+# Theoretical guideline
 
 This repository implements the method described on https://arxiv.org/abs/1801.10533. The method is categorized as a direct optimization method for not requiring the function gradient but only punctual evaluation. 
 
