@@ -32,4 +32,4 @@ So far, the author implements the optimization of a convex function <img src="ht
 
 The script implements both batch and recursive vesions of the method. As investigation points, the author chooses an uniform distribution of points over [-10, 10]x[-10, 10]. Furthermore, considers a <img src="https://latex.codecogs.com/gif.latex?\gamma" title="\gamma" /> factor, namely shape factor, proposed by Guilherme Scabin [here]( http://www.swge.inf.br/cba2014/anais/PDF/1569927713.pdf). For instance, consider only the method originally proposed on article mentioned on section "Overview" i.e. 'normal.
 
-Finnally, the script plots the contour of the function and each step the method takes to reach a neighborhood  of the optimum point.
+Finally, the script plots the contour of the function and each step the method takes to reach a neighborhood  of the optimum point.
