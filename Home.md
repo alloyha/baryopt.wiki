@@ -2,11 +2,11 @@ Welcome to the Barycenter method wiki!
 
 # Theoretical guideline
 
-This repository implements the method described on https://arxiv.org/abs/1801.10533. It consists on a direct optimization manner which does not require the function gradient but only punctual evaluation. 
+This repository implements the method described on https://arxiv.org/abs/1801.10533. It consists on a direct optimization manner to obtain a function optimum estimation without the function gradient but only punctual evaluation. 
 
-in words, its batch version, given a collection of investigation points, takes the weighted average of x-coordinates by the exponential of the negative value from respective function value multiplied by a constant (method hyperparameter), and provides the optimum value for such points. 
+In words, its batch version, given a collection of investigation points, takes the weighted average of x-coordinates by the exponential of the negative value from respective function value multiplied by a constant (method hyperparameter), and provides the optimum value for such points. 
 
-Intuitively, the optimum point stays within the convex hull of provided points. Therefore, to compensate this drawback, the method also has its recursive version, which requires an initial point, arbitrary for a generic application, and considers a "curiosity factor", which increment the barycenter found on previous iteration by a gaussian variable with known mean and standard deviation. One can "help" the curiosity factor by providing as mean for the gaussian variable a value proportional i.e. <img src="https://latex.codecogs.com/gif.latex?\zeta" title="\zeta"/>, to previous barycenter step. When not, then <img src="https://latex.codecogs.com/gif.latex?\zeta=0" title="\zeta=0"/>  The method, given required constants, has an asymptotic behaviour, reassembling classical gradient methods like Newton-Raphson, Conjugate Gradients or Descending Gradient.
+Intuitively, the optimum point stays within the convex hull of provided points. To compensate this drawback, the method also has its recursive version, which requires an arbitrary initial point. Considers a "curiosity factor", which increment the barycenter found on previous iteration by a gaussian variable with known mean and standard deviation. One can "help" the curiosity factor by providing as mean for the gaussian variable a value proportional i.e. <img src="https://latex.codecogs.com/gif.latex?\zeta" title="\zeta"/>, to previous barycenter step. When not, then <img src="https://latex.codecogs.com/gif.latex?\zeta=0" title="\zeta=0"/>  The method, given required constants, has an asymptotic behaviour, reassembling classical gradient methods like Newton-Raphson, Conjugate Gradients or Descending Gradient.
 
 For the sake of completitude, consider a noisy objective function. Hence, it might be necessary to explore the neighborhood of found solution to assure optimality and discard noise effects. For such, one implements a relaxation factor <img src="https://latex.codecogs.com/gif.latex?\lambda" title="\lambda"/>.
 
@@ -15,7 +15,7 @@ For the sake of completitude, consider a noisy objective function. Hence, it mig
 
 ## Clone
 
-This tutorial is for Linux users. The first step is to clone the repository on desired machine. For such, navigate to a folder one wants to clone it and, on terminal, type:
+This tutorial is for Linux users. The first step is to clone the repository on desired machine. For such, go to the folder one desires to clone and, on terminal, type:
 
 ``` git clone git@github.com:brunolnetto/baryopt.git ```
 
@@ -23,7 +23,7 @@ This tutorial is for Linux users. The first step is to clone the repository on d
 
 ### MATLAB
 
-Open Matlab and add the files on its path by following command typing. They allows file access from anywhere 
+Open Matlab and add the files on its path by following command typing. They allows file access from anywhere.
 
 ```
 addpath('$BARYOPT_PATH')
@@ -35,10 +35,10 @@ The string '$BARYOPT_PATH' stands for the path one cloned the repository.
 
 So far, the author implements the optimization of a convex function <img src="https://latex.codecogs.com/gif.latex?J&space;=&space;x^2&space;&plus;&space;y^2" title="J = x^2 + y^2" /> [here](https://github.com/brunolnetto/baryopt/blob/master/minimal.m). The hyper-parameters described on section "Overview" were iteratively chosen: caution to avoid overflow of solution due exponential; moreover, depending of the number of iterations required on the method, it may not suffice to obtain desired precision.
 
-The script ```$BARYOPT_PATH/examples/main.py``` implements both batch and recursive method versions. As investigation points, the author chooses an uniform point distribution over [-10, 10]x[-10, 10]. For instance, consider only the method originally proposed on article mentioned on section "Overview" i.e. 'normal.
-
 Finally, the script plots the contour of the function and each step the method takes to reach a neighborhood  of the optimum point.
 
 ### Python
+
+The script ```$BARYOPT_PATH/examples/main.py``` implements both batch and recursive method versions. As investigation points, the author chooses an uniform point distribution over [-10, 10]x[-10, 10]. For instance, consider only the method originally proposed on article mentioned on section "Overview" i.e. 'normal'.
 
 ```python main.py```
