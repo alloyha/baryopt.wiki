@@ -11,25 +11,34 @@ Intuitively, the optimum point stays within the convex hull of provided points. 
 For the sake of completitude, consider a noisy objective function. Hence, it might be necessary to explore the neighborhood of found solution to assure optimality and discard noise effects. For such, one implements a relaxation factor <img src="https://latex.codecogs.com/gif.latex?\lambda" title="\lambda"/>.
 
 
-# How to use
+# How to 
+
+## Clone
 
 This tutorial is for Linux users. The first step is to clone the repository on desired machine. For such, navigate to a folder one wants to clone it and, on terminal, type:
 
-```
-git clone git@github.com:brunolnetto/baryopt.git
-```
+``` git clone git@github.com:brunolnetto/baryopt.git ```
 
-Open Matlab and add the files on its path by typing
+## Run method versions
+
+### MATLAB
+
+Open Matlab and add the files on its path by following command typing. They allows file access from anywhere 
 
 ```
 addpath('$BARYOPT_PATH')
+addpath(genpath('$BARYOPT_PATH'))
 savepath
 ```
 
-The string '$BARYOPT_PATH' stands for the path one cloned the repository. Then, access the files from wherever the project requires.
+The string '$BARYOPT_PATH' stands for the path one cloned the repository.
 
-So far, the author implements the optimization of a convex function <img src="https://latex.codecogs.com/gif.latex?J&space;=&space;x^2&space;&plus;&space;y^2" title="J = x^2 + y^2" /> [here](https://github.com/brunolnetto/baryopt/blob/master/minimal.m). The hyperparameters described on section "Overview" were iteratively chosen: caution to avoid overflow of solution due exponential; moreover, depending of the number of iterations required on the method, it may not suffice to obtain desired precision.
+So far, the author implements the optimization of a convex function <img src="https://latex.codecogs.com/gif.latex?J&space;=&space;x^2&space;&plus;&space;y^2" title="J = x^2 + y^2" /> [here](https://github.com/brunolnetto/baryopt/blob/master/minimal.m). The hyper-parameters described on section "Overview" were iteratively chosen: caution to avoid overflow of solution due exponential; moreover, depending of the number of iterations required on the method, it may not suffice to obtain desired precision.
 
 The script ```$BARYOPT_PATH/examples/main.py``` implements both batch and recursive method versions. As investigation points, the author chooses an uniform point distribution over [-10, 10]x[-10, 10]. For instance, consider only the method originally proposed on article mentioned on section "Overview" i.e. 'normal.
 
 Finally, the script plots the contour of the function and each step the method takes to reach a neighborhood  of the optimum point.
+
+### Python
+
+```python main.py```
