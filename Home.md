@@ -40,6 +40,8 @@ Finally, the script plots the contour of the function and each step the method t
 
 ### Python
 
+Firtly, you must have python installed in your computer. For that, take a look at the URL: https://www.python.org/downloads/.
+
 The script ```$BARYOPT_PATH/python/examples/main.py``` implements both batch and recursive method versions. As investigation points, the author chooses an uniform point distribution over [-10, 10]x[-10, 10]. For instance, consider only the method originally proposed on article mentioned on section "Overview" i.e. 'normal'.
 
 ```python main.py```
